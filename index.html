@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>贡嘎·冷嘎措·格聂·亚丁·四姑娘山｜19天家庭自驾地图</title>
+  <meta name="description" content="2026年7月从广元出发，经成都、贡嘎、格聂、稻城亚丁与四姑娘山北返的19天家庭自驾参考地图；冷嘎措为D4备选">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root{--ink:#17211c;--muted:#68736d;--paper:#f4f1e9;--card:#fffdf8;--green:#1f6b4f;--gold:#bf7b27;--red:#b74632;--line:#dcd7ca;--shadow:0 8px 28px rgba(31,43,36,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;max-width:100%;overflow-x:hidden}body{margin:0;max-width:100%;overflow-x:hidden;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    #map{height:42vh;min-height:310px;position:sticky;top:0;z-index:10;background:#dfe8df}
+    header{max-width:920px;margin:auto;padding:22px 18px 10px}h1{font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(28px,6vw,48px);line-height:1.08;margin:0 0 10px}.sub{color:var(--muted);font-size:16px;overflow-wrap:anywhere}
+    .alert{background:#fff1e8;border:1px solid #efc9b5;border-left:5px solid var(--red);border-radius:14px;padding:13px 15px;margin:16px 0;overflow-wrap:anywhere}.alert strong{color:var(--red)}
+    .chips{display:flex;gap:8px;overflow:auto;padding:8px 18px 14px;position:sticky;top:42vh;z-index:9;background:rgba(244,241,233,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer}.chip.active{background:var(--green);border-color:var(--green);color:white}
+    main{max-width:920px;margin:auto;padding:14px 18px 50px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 20px}.metric{background:var(--card);padding:14px;border-radius:14px;box-shadow:var(--shadow)}.metric b{display:block;font-size:20px}.metric span{color:var(--muted);font-size:12px}
+    .day{background:var(--card);border:1px solid rgba(77,89,81,.12);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 3px 14px rgba(31,43,36,.06)}.day h2{margin:0;font-size:21px}.meta{color:var(--muted);margin:3px 0 13px}.route{font-weight:800;color:var(--green);margin-bottom:10px}.stop{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.stop:first-of-type{border-top:0}.time{font-size:12px;color:var(--gold);font-weight:800}.stop b{font-size:16px}.stop p{margin:3px 0;color:var(--muted)}
+    .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.tag{font-size:11px;padding:3px 8px;border-radius:999px;background:#eef3ef;color:var(--green);font-weight:700}.tag.risk,.tag.condition{background:#fff0ec;color:var(--red)}.tag.optional{background:#fff3d9;color:#996018}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.btn{display:inline-block;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:6px 10px;color:var(--green);font-size:12px;font-weight:800;background:white}.btn.primary{color:white;background:var(--green);border-color:var(--green)}
+    .panel{background:#e8efe9;border-radius:18px;padding:18px;margin:18px 0}.panel h3{margin:0 0 8px;font-size:18px}.panel ul{margin:7px 0;padding-left:20px}.panel li{margin:5px 0}.danger{background:#f8e8e3}.danger h3{color:var(--red)}
+    .legend{background:white;border-radius:10px;padding:7px 10px;box-shadow:var(--shadow);font-size:12px}.leaflet-popup-content{line-height:1.4}.leaflet-popup-content b{font-size:14px}
+    footer{max-width:920px;margin:auto;padding:0 18px 45px;color:var(--muted);font-size:13px}footer a{color:var(--green)}
+    @media(max-width:640px){.summary{grid-template-columns:1fr 1fr}.stop{grid-template-columns:46px 1fr}.chips{top:42vh}.day{padding:14px}#map{height:42vh}}
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="chips" id="chips"></div>
+  <header>
+    <h1>贡嘎 · 冷嘎措 · 格聂 · 亚丁 · 四姑娘山</h1>
+    <div class="sub">广元出发｜4 人家庭 SUV｜19 天｜2026-07-25 出发</div>
+  <div class="alert"><strong>先看风险：</strong>D4 子梅垭口和冷嘎措严格二选一；冷嘎措仅在属地当天允许、天气和全员状态良好时执行，不闯未开放土路、不摸黑等日落。格聂南线反穿只有在车辆、轮胎和驾驶经验满足且当天确认畅通时才执行。暴雨或地灾预警时不进山。</div>
+  </header>
+  <div class="chips" id="dayNav"></div>
+  <main>
+    <section class="summary">
+      <div class="metric"><b>19 天</b><span>舒展版总时长</span></div>
+    <div class="metric"><b>约 3700 km</b><span>保守总里程</span></div>
+      <div class="metric"><b>3 个窗口</b><span>贡嘎二选一 / 格聂 / 亚丁</span></div>
+      <div class="metric"><b>2+1+1+2 晚</b><span>上木居 / 巴塘 / 格聂 / 四姑娘山</span></div>
+    </section>
+    <section class="panel">
+      <h3>路线策略</h3>
+      <ul>
+        <li>先在康定约 2560 m 适应，再进入 4000 m 左右的理塘与格聂。</li>
+        <li>贡嘎住上木居两晚；D4 子梅垭口与冷嘎措只选一个，两者封闭就改安全近景。</li>
+        <li>格聂南线反穿：巴塘—扎瓦拉—格木—热梯河谷—则巴—下则通—理塘。</li>
+        <li>亚丁村住一晚看晨光；若有人高反，整晚改住香格里拉镇。</li>
+        <li>北返仅亚丁—理塘一段回头；之后经甘孜、道孚、丹巴、四姑娘山形成环线。</li>
+      </ul>
+    </section>
+    <div id="days"></div>
+    <section class="panel danger">
+      <h3>必须立刻下降的症状</h3>
+      <p>静息气短、咳嗽明显加重、意识异常/嗜睡、走路不稳。不要等“睡一觉看看”。亚丁景区救助 13684498848，医疗救援 13990486468；通用急救 120。</p>
+    </section>
+    <section class="panel">
+      <h3>每天出发前 5 分钟</h3>
+      <ul>
+        <li>查高德实时事件、甘孜交警、四川/甘孜气象与地灾预警。</li>
+        <li>问下一家民宿“今天普通 SUV 能否进村、有没有塌方/涉水”。</li>
+        <li>检查胎压、油量、备胎；乡道 16:30 前到，国道 19:00 前收车。</li>
+        <li>任何一人高反加重，全队停止升高并下降。</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    数据复核至 2026-07-24。景区运营参考<a href="https://travel.sina.cn/2026-07-04/detail-inifrane3365306.d.html" target="_blank">亚丁 2026 公告</a>和<a href="https://www.sgns.cn/" target="_blank">四姑娘山官网</a>；天气参考<a href="https://e.weather.com.cn/d/15days/101271814.shtml" target="_blank">中国天气网理塘趋势</a>；完整住宿、餐饮、预算与装备见同目录《详细攻略.md》。地图坐标仅用于行程总览，实际驾驶务必在高德中重新规划并服从现场管制。
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+  const days = [
+    {id:1,date:'7/25',title:'广元 → 成都',route:'约310 km｜高速',color:'#6b8f71',stops:[
+      {t:'09:00',n:'广元',lat:32.4354,lng:105.8434,d:'加满油后出发。',type:'drive'},
+      {t:'可选',n:'剑门关',lat:32.214,lng:105.466,d:'需下高速；当天只与昭化古城二选一，成都有安排就跳过。',type:'optional'},
+      {t:'下午',n:'成都西侧',lat:30.657,lng:104.020,d:'入住；当天活动由你自行填写。',type:'hotel'}]},
+    {id:2,date:'7/26',title:'成都 → 康定',route:'约330 km｜适应夜',color:'#3b7f75',stops:[
+      {t:'08:00',n:'成都',lat:30.657,lng:104.066,d:'走雅康方向。',type:'drive'},
+      {t:'顺路',n:'雅安',lat:29.981,lng:103.013,d:'青衣江沿线仅短休，不进城区绕行。',type:'spot'},
+      {t:'可选',n:'泸定桥',lat:29.914,lng:102.234,d:'短绕45–60分钟；堵车时取消。',type:'optional'},
+      {t:'下午',n:'康定城区',lat:30.051,lng:101.963,d:'海拔约2560m，只轻走。',type:'hotel'}]},
+    {id:3,date:'7/27',title:'康定 → 上木居',route:'约190–240 km｜乡道日',color:'#705b8f',stops:[
+      {t:'07:30',n:'康定',lat:30.051,lng:101.963,d:'按交管选择折多山或S434。',type:'drive'},
+      {t:'条件',n:'折多山观景台',lat:30.067,lng:101.800,d:'仅开放、能见度好且正规停车时短停。',type:'condition'},
+      {t:'补给',n:'新都桥',lat:30.043,lng:101.494,d:'加油、午餐，确认进村路。',type:'spot'},
+      {t:'顺路',n:'甲根坝',lat:29.830,lng:101.560,d:'田园河谷沿途观景，不驶入草场。',type:'spot'},
+      {t:'16:30前',n:'上木居村',lat:29.574,lng:101.682,d:'住两晚；晚饭在民宿。',type:'hotel'}]},
+    {id:4,date:'7/28',title:'贡嘎机动日：子梅/冷嘎措二选一',route:'子梅A｜冷嘎措B｜泉华滩C',color:'#b34b3d',stops:[
+      {t:'04:30',n:'上木居天气决策',lat:29.574,lng:101.682,d:'同时确认子梅、冷嘎措开放和天气；当天只选一处。',type:'condition'},
+      {t:'A计划',n:'子梅垭口',lat:29.491,lng:101.722,d:'约4500m；开放且道路安全才由合规车辆前往。执行后不再赶冷嘎措。',type:'condition'},
+      {t:'B计划',n:'帮木吉德村方向',lat:29.610,lng:101.570,d:'子梅条件不好而冷嘎措条件更好时，换手续明确的当地接驳。',type:'condition'},
+      {t:'B计划',n:'冷嘎措',lat:29.600,lng:101.520,d:'约4550m；只走现场允许路线，15:30前下撤，不摸黑等日落。',type:'condition'},
+      {t:'C计划',n:'泉华滩',lat:29.555,lng:101.748,d:'两处均不具备条件时执行安全近景。',type:'optional'}]},
+    {id:5,date:'7/29',title:'上木居 → 理塘',route:'约330–380 km｜长驾驶',color:'#8d704f',stops:[
+      {t:'07:00',n:'上木居',lat:29.574,lng:101.682,d:'回新都桥补油。',type:'drive'},
+      {t:'顺路',n:'天路十八弯观景台',lat:30.034,lng:101.130,d:'仅正规停车区短停。',type:'spot'},
+      {t:'顺路',n:'卡子拉山',lat:30.105,lng:100.676,d:'天气好短停，高反不适不下车。',type:'spot'},
+      {t:'顺路',n:'毛垭大草原',lat:30.030,lng:100.150,d:'公路观景，不驶入草场。',type:'spot'},
+      {t:'傍晚',n:'理塘',lat:29.997,lng:100.269,d:'供氧酒店休息。',type:'hotel'}]},
+    {id:6,date:'7/30',title:'理塘 → 巴塘',route:'约170 km｜反穿前置',color:'#2d6b45',stops:[
+      {t:'09:00',n:'理塘',lat:29.997,lng:100.269,d:'沿G318去巴塘。',type:'drive'},
+      {t:'顺路',n:'海子山',lat:30.105,lng:99.720,d:'高海拔荒原景观，只在正规点短停。',type:'spot'},
+      {t:'重点',n:'姊妹湖观景台',lat:30.166,lng:99.526,d:'当天主要观景停车点。',type:'spot'},
+      {t:'15:00前',n:'巴塘县城',lat:30.005,lng:99.110,d:'满油、查胎和下载离线轨迹。',type:'hotel'}]},
+    {id:7,date:'7/31',title:'格聂南线反穿西段',route:'巴塘—扎瓦拉—格木—热梯—则巴',color:'#397b61',stops:[
+      {t:'06:30',n:'巴塘',lat:30.005,lng:99.110,d:'满油、两顿路餐。',type:'drive'},
+      {t:'上午',n:'扎瓦拉垭口',lat:29.790,lng:99.300,d:'约5000m，只短停。',type:'risk'},
+      {t:'中午',n:'格木村',lat:29.730,lng:99.455,d:'草原慢行，不碾草场。',type:'spot'},
+      {t:'下午',n:'劳者弄巴垭口',lat:29.720,lng:99.530,d:'高海拔短停，天气突变立即走。',type:'risk'},
+      {t:'下午',n:'热梯河谷',lat:29.720,lng:99.610,d:'炮弹坑、搓板和落石风险集中。',type:'risk'},
+      {t:'17:30前',n:'则巴村',lat:29.790,lng:99.735,d:'住正对格聂的雪山房。',type:'hotel'}]},
+    {id:8,date:'8/1',title:'格聂核心 → 理塘',route:'晨光—格聂之眼—铁匠山—理塘',color:'#697e52',stops:[
+      {t:'05:30',n:'则巴村格聂晨光',lat:29.790,lng:99.735,d:'房间或院内看雪山。',type:'spot'},
+      {t:'08:30',n:'格聂之眼',lat:29.798,lng:99.759,d:'湿地边不碾草场。',type:'spot'},
+      {t:'上午',n:'下则通村',lat:29.772,lng:99.744,d:'短停后出线。',type:'spot'},
+      {t:'途中',n:'铁匠山垭口',lat:29.830,lng:99.940,d:'仅正规宽阔处短停。',type:'spot'},
+      {t:'傍晚',n:'理塘',lat:29.997,lng:100.269,d:'检查车辆并休息。',type:'hotel'}]},
+    {id:9,date:'8/2',title:'理塘 → 香格里拉镇',route:'约230–250 km｜亚丁前休整',color:'#a46a42',stops:[
+      {t:'顺路',n:'兔儿山',lat:29.620,lng:100.330,d:'正规观景台短停。',type:'spot'},
+      {t:'顺路',n:'海子山自然保护区',lat:29.350,lng:100.320,d:'石河荒原景观，不离公路。',type:'spot'},
+      {t:'可选',n:'稻城白塔',lat:29.045,lng:100.300,d:'短绕拍照；时间不足跳过。',type:'optional'},
+      {t:'下午',n:'香格里拉镇',lat:28.557,lng:100.346,d:'住游客中心附近。',type:'hotel'}]},
+    {id:10,date:'8/3',title:'亚丁长线 → 住亚丁村',route:'冲古寺—洛绒牛场—量力折返',color:'#416b90',stops:[
+      {t:'07:00',n:'亚丁游客中心',lat:28.559,lng:100.348,d:'按预约入园。',type:'drive'},
+      {t:'上午',n:'冲古寺',lat:28.402,lng:100.328,d:'景交衔接点，视体力短停。',type:'spot'},
+      {t:'上午',n:'洛绒牛场',lat:28.371,lng:100.336,d:'家庭保守组到此即可。',type:'spot'},
+      {t:'14:00',n:'贡嘎措方向折返点',lat:28.364,lng:100.318,d:'统一回撤，不强求五色海。',type:'risk'},
+      {t:'晚上',n:'亚丁村',lat:28.471,lng:100.317,d:'住供氧观景房。',type:'hotel'}]},
+    {id:11,date:'8/4',title:'亚丁村日出 → 短线',route:'晨光—冲古草甸—珍珠海—镇上',color:'#c07a2d',stops:[
+      {t:'05:30',n:'亚丁村晨光',lat:28.471,lng:100.317,d:'房间/露台等晨光。',type:'spot'},
+      {t:'上午',n:'冲古草甸',lat:28.400,lng:100.330,d:'短线沿途重点。',type:'spot'},
+      {t:'上午',n:'珍珠海/卓玛拉措',lat:28.383,lng:100.330,d:'约3小时，视高反缩短。',type:'spot'},
+      {t:'下午',n:'香格里拉镇',lat:28.557,lng:100.346,d:'回低海拔住宿。',type:'hotel'}]},
+    {id:12,date:'8/5',title:'香格里拉镇 → 理塘',route:'约230–250 km｜唯一回头段',color:'#8a6d52',stops:[
+      {t:'08:30',n:'香格里拉镇',lat:28.557,lng:100.346,d:'经稻城返回理塘。',type:'drive'},
+      {t:'择一',n:'波瓦山观景点',lat:28.800,lng:100.310,d:'只选天气最好且正规停车的一处复看。',type:'optional'},
+      {t:'中午',n:'稻城县',lat:29.037,lng:100.296,d:'午餐、补油。',type:'drive'},
+      {t:'下午',n:'理塘',lat:29.997,lng:100.269,d:'之后不再走雅江—康定。',type:'hotel'}]},
+    {id:13,date:'8/6',title:'理塘 → 新龙 → 甘孜',route:'约300–340 km｜G227北上',color:'#6f7650',stops:[
+      {t:'顺路',n:'雅砻江峡谷',lat:30.550,lng:100.350,d:'行车观景，只在正规停车带停。',type:'spot'},
+      {t:'中午',n:'新龙县',lat:30.939,lng:100.311,d:'午餐、加油。',type:'drive'},
+      {t:'可选',n:'措卡湖入口',lat:30.920,lng:100.190,d:'较大短绕；早到、路好且属地允许才考虑。',type:'optional'},
+      {t:'傍晚',n:'甘孜县',lat:31.619,lng:99.991,d:'住供氧停车酒店。',type:'hotel'}]},
+    {id:14,date:'8/7',title:'甘孜 → 炉霍 → 道孚/八美',route:'约280–330 km｜G227接G350',color:'#4e7880',stops:[
+      {t:'可选',n:'甘孜寺远观',lat:31.635,lng:99.990,d:'不进拥堵小路，县城外围远观即可。',type:'optional'},
+      {t:'重点',n:'卡萨湖',lat:31.500,lng:100.300,d:'顺路正规观景点短停。',type:'spot'},
+      {t:'中午',n:'炉霍县',lat:31.390,lng:100.676,d:'午餐、加油。',type:'drive'},
+      {t:'顺路',n:'龙灯草原',lat:31.070,lng:101.450,d:'公路观景，不驶入草场。',type:'spot'},
+      {t:'下午',n:'道孚/八美',lat:30.752,lng:101.505,d:'顺畅住八美，雨大则收车道孚。',type:'hotel'}]},
+    {id:15,date:'8/8',title:'道孚/八美 → 丹巴',route:'约160–220 km｜G350',color:'#9a6846',stops:[
+      {t:'可选',n:'墨石公园',lat:30.735,lng:101.505,d:'需购票短绕；雨雾大时取消。',type:'optional'},
+      {t:'可选',n:'惠远寺',lat:30.670,lng:101.445,d:'时间充足才停。',type:'optional'},
+      {t:'顺路',n:'雅拉雪山观景方向',lat:30.680,lng:101.570,d:'只在正规停车点远观。',type:'spot'},
+      {t:'下午',n:'丹巴县',lat:30.878,lng:101.890,d:'海拔下降，休息并查次日路况。',type:'hotel'}]},
+    {id:16,date:'8/9',title:'丹巴 → 小金 → 四姑娘山',route:'约120–150 km｜休整日',color:'#7d5f85',stops:[
+      {t:'可选',n:'甲居藏寨',lat:30.910,lng:101.890,d:'短绕；停车和接驳明确才进入。',type:'optional'},
+      {t:'中午',n:'小金县',lat:31.000,lng:102.362,d:'午餐、补给。',type:'drive'},
+      {t:'重点',n:'猫鼻梁观景台',lat:31.000,lng:102.770,d:'天气好看四姑娘山全景；弯道不停车。',type:'spot'},
+      {t:'下午',n:'四姑娘山镇',lat:31.002,lng:102.852,d:'住两晚。',type:'hotel'}]},
+    {id:17,date:'8/10',title:'四姑娘山双桥沟',route:'完整一天｜观光车＋分站步行',color:'#426f83',stops:[
+      {t:'预约',n:'双桥沟游客中心',lat:30.995,lng:102.842,d:'按官方时段入园。',type:'drive'},
+      {t:'沟内',n:'四姑娜措',lat:31.070,lng:102.820,d:'以当天开放站点为准。',type:'spot'},
+      {t:'沟内',n:'布达拉峰观景点',lat:31.100,lng:102.800,d:'观光车分站步行。',type:'spot'},
+      {t:'沟内',n:'红杉林',lat:31.150,lng:102.770,d:'沟内较深处，服从末班车时间。',type:'spot'},
+      {t:'傍晚',n:'四姑娘山镇',lat:31.002,lng:102.852,d:'原酒店再住一晚。',type:'hotel'}]},
+    {id:18,date:'8/11',title:'四姑娘山 → 成都',route:'约210–230 km｜卧龙映秀线',color:'#567087',stops:[
+      {t:'08:30',n:'四姑娘山镇',lat:31.002,lng:102.852,d:'查卧龙、映秀地灾与管制。',type:'drive'},
+      {t:'二选一',n:'卧龙中华大熊猫苑',lat:31.035,lng:103.180,d:'需门票和时间；与映秀二选一。',type:'optional'},
+      {t:'二选一',n:'映秀震中遗址',lat:31.061,lng:103.488,d:'与卧龙二选一，避免晚到成都。',type:'optional'},
+      {t:'下午',n:'成都北侧',lat:30.720,lng:104.060,d:'住近京昆高速入口酒店。',type:'hotel'}]},
+    {id:19,date:'8/12',title:'成都 → 广元',route:'约310 km｜回家',color:'#596b5b',stops:[
+      {t:'上午',n:'成都',lat:30.720,lng:104.060,d:'睡够再走。',type:'drive'},
+      {t:'可选',n:'三星堆博物馆',lat:31.005,lng:104.220,d:'需提前预约且明显占时；未去过才考虑。',type:'optional'},
+      {t:'下午',n:'广元',lat:32.435,lng:105.843,d:'抵达，行程结束。',type:'hotel'}]}
+  ];
+
+  const amap = n => `https://uri.amap.com/search?keyword=${encodeURIComponent(n)}&city=&view=map&src=trip`;
+  const typeLabel={hotel:'住宿',food:'吃饭',spot:'顺路景点',optional:'可选短绕',condition:'条件执行',risk:'风险点',drive:'行车'};
+  const daysEl=document.getElementById('days');
+  days.forEach(day=>{
+    const el=document.createElement('article'); el.className='day'; el.id='d'+day.id;
+    el.innerHTML=`<h2>D${day.id} · ${day.title}</h2><div class="meta">${day.date}</div><div class="route">${day.route}</div>`+
+      day.stops.map(s=>`<div class="stop"><div class="time">${s.t}</div><div><b>${s.n}</b><p>${s.d}</p><div class="tags"><span class="tag ${s.type}">${typeLabel[s.type]}</span></div><div class="actions"><a class="btn primary" href="${amap(s.n)}" target="_blank">高德搜索</a></div></div></div>`).join('');
+    daysEl.appendChild(el);
+  });
+
+  const map=L.map('map',{zoomControl:false}).setView([30.0,101.0],6);
+  L.control.zoom({position:'topright'}).addTo(map);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+  const all=[]; let layers=[];
+  function clear(){layers.forEach(x=>map.removeLayer(x));layers=[]}
+  function show(id){
+    clear(); const set=id===0?days:days.filter(d=>d.id===id); const pts=[];
+    set.forEach(day=>{
+      const line=[];
+      day.stops.forEach(s=>{
+        const p=[s.lat,s.lng];pts.push(p);line.push(p);
+        const pointColor=(s.type==='risk'||s.type==='condition')?'#b74632':s.type==='optional'?'#bf7b27':day.color;
+        const marker=L.circleMarker(p,{radius:id===0?((s.type==='risk'||s.type==='condition')?5:4):7,color:'#fff',weight:2,fillColor:pointColor,fillOpacity:1}).addTo(map).bindPopup(`<b>D${day.id} · ${s.n}</b><br><strong>${typeLabel[s.type]}</strong> · ${s.t}<br>${s.d}<br><a href="${amap(s.n)}" target="_blank">高德搜索</a>`); layers.push(marker);
+      });
+      if(id!==0){const pl=L.polyline(line,{color:day.color,weight:3,opacity:.7,dashArray:'7 6'}).addTo(map);layers.push(pl)}
+    });
+    if(pts.length)map.fitBounds(pts,{padding:[28,28],maxZoom:id===0?7:11});
+    document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',Number(c.dataset.id)===id));
+    if(id>0)document.getElementById('d'+id)?.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  const nav=document.getElementById('dayNav');
+  [{id:0,label:'总览'},...days.map(d=>({id:d.id,label:`D${d.id} ${d.date}`}))].forEach(x=>{
+    const b=document.createElement('button');b.className='chip'+(x.id===0?' active':'');b.dataset.id=x.id;b.textContent=x.label;b.onclick=()=>show(x.id);nav.appendChild(b);
+  });
+  const Legend=L.Control.extend({onAdd(){const d=L.DomUtil.create('div','legend');d.innerHTML='<b>路线与景点</b><br><span style="color:#1f6b4f">●</span> 顺路/住宿　<span style="color:#bf7b27">●</span> 可选短绕<br><span style="color:#b74632">●</span> 条件执行/风险<br>点日期查看当日连线';return d}});new Legend({position:'bottomleft'}).addTo(map);
+  show(0);
+  </script>
+</body>
+</html>
