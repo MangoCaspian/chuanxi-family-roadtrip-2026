@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>19天川西家庭自驾大环线总览</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root{--paper:#f4f0e7;--ink:#13231c;--muted:#5e6b64;--line:#d7d0c2;--green:#226b52;--orange:#cf6e2b;--purple:#7c4fa3;--blue:#2d6f9f}
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--paper);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+    .page{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 410px;grid-template-rows:120px minmax(0,1fr);gap:0}
+    header{grid-column:1/3;padding:24px 36px 18px;border-bottom:1px solid var(--line);background:rgba(250,248,242,.98);display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:20}
+    h1{font-family:Georgia,"Noto Serif SC",serif;font-size:39px;line-height:1;margin:0 0 9px;letter-spacing:.03em}.sub{font-size:17px;color:var(--muted)}
+    .headline-route{max-width:610px;text-align:right;font-size:16px;font-weight:800;line-height:1.7;color:#29483a}.headline-route span{color:var(--orange)}
+    #map{width:100%;height:100%;background:#dce6de}
+    aside{background:#fbf9f4;border-left:1px solid var(--line);padding:22px 25px 18px;overflow:hidden;position:relative;z-index:15}
+    aside h2{margin:0 0 13px;font-size:20px}.days{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}.day{display:grid;grid-template-columns:38px 1fr;align-items:center;min-height:34px;border-bottom:1px dashed #ddd5c8;padding:2px 0}.date{font-size:11px;color:var(--muted)}.place{font-size:13px;font-weight:800;white-space:nowrap}.dnum{width:30px;height:30px;border-radius:9px;color:white;display:grid;place-items:center;font-size:12px;font-weight:900}.g{background:var(--green)}.o{background:var(--orange)}.p{background:var(--purple)}.b{background:var(--blue)}
+    .legend{position:absolute;left:28px;bottom:24px;z-index:800;background:rgba(255,253,248,.96);border:1px solid rgba(42,61,50,.13);border-radius:16px;padding:14px 17px;box-shadow:0 8px 28px rgba(25,39,31,.15);min-width:270px}.legend b{display:block;margin-bottom:8px;font-size:15px}.leg{display:flex;align-items:center;gap:9px;margin:6px 0;font-size:13px;font-weight:750}.sw{width:28px;height:5px;border-radius:6px}.note{font-size:11px;color:var(--muted);margin-top:8px;max-width:260px;line-height:1.45}
+    .pin{width:30px;height:30px;border-radius:50%;border:3px solid white;box-shadow:0 2px 9px rgba(0,0,0,.32);display:grid;place-items:center;color:white;font-weight:900;font-size:12px}.pin.start{background:#9f2f2f}.pin.core{background:#172d24}.pin.end{background:#9f2f2f}
+    .place-label{background:rgba(255,253,248,.95);border:1px solid rgba(24,43,34,.22);box-shadow:0 2px 7px rgba(0,0,0,.14);border-radius:8px;color:#14251d;font-size:12px;font-weight:900;padding:4px 7px;white-space:nowrap}.leaflet-tooltip-top:before{border-top-color:rgba(255,253,248,.95)}
+    .leaflet-control-attribution{font-size:9px!important}.leaflet-control-zoom{display:none}
+    .loop-badge{position:absolute;top:140px;left:28px;z-index:800;background:#173e31;color:white;border-radius:13px;padding:11px 14px;box-shadow:0 7px 22px rgba(18,49,39,.25);font-size:13px;font-weight:850}.loop-badge em{font-style:normal;color:#ffce86}
+  </style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div><h1>贡嘎 · 冷嘎措 · 格聂 · 亚丁 · 四姑娘山</h1><div class="sub">广元出发｜4人家庭 SUV｜2026.07.25—08.12｜19天大环线</div></div>
+    <div class="headline-route">广元 → 成都 → 贡嘎/冷嘎措 → 格聂反穿 → 亚丁<br><span>→ 甘孜 → 道孚 → 丹巴 → 四姑娘山 → 成都 → 广元</span></div>
+  </header>
+  <div id="map">
+    <div class="loop-badge">西南进 · 北线回　<em>仅亚丁—理塘一段折返</em></div>
+    <div class="legend"><b>路线分段</b><div class="leg"><i class="sw" style="background:var(--green)"></i>进川与贡嘎段</div><div class="leg"><i class="sw" style="background:var(--orange)"></i>格聂南线反穿</div><div class="leg"><i class="sw" style="background:var(--purple)"></i>稻城亚丁段</div><div class="leg"><i class="sw" style="background:var(--blue)"></i>甘孜—四姑娘山北返</div><div class="leg"><i class="sw" style="background:#b74632;border-top:2px dashed white"></i>D4 冷嘎措备选支线</div><div class="note">线条用于表达行程关系，并非逐弯导航轨迹；实际驾驶请按当天高德路线和现场管制行驶。</div></div>
+  </div>
+  <aside><h2>每天落脚点</h2><div class="days">
+    <div class="day"><i class="dnum g">D1</i><div><div class="date">7/25</div><div class="place">成都</div></div></div>
+    <div class="day"><i class="dnum g">D2</i><div><div class="date">7/26</div><div class="place">康定</div></div></div>
+    <div class="day"><i class="dnum g">D3</i><div><div class="date">7/27</div><div class="place">上木居</div></div></div>
+    <div class="day"><i class="dnum g">D4</i><div><div class="date">7/28</div><div class="place">上木居·二选一</div></div></div>
+    <div class="day"><i class="dnum g">D5</i><div><div class="date">7/29</div><div class="place">理塘</div></div></div>
+    <div class="day"><i class="dnum o">D6</i><div><div class="date">7/30</div><div class="place">巴塘</div></div></div>
+    <div class="day"><i class="dnum o">D7</i><div><div class="date">7/31</div><div class="place">则巴/下则通</div></div></div>
+    <div class="day"><i class="dnum o">D8</i><div><div class="date">8/1</div><div class="place">理塘</div></div></div>
+    <div class="day"><i class="dnum p">D9</i><div><div class="date">8/2</div><div class="place">香格里拉镇</div></div></div>
+    <div class="day"><i class="dnum p">D10</i><div><div class="date">8/3</div><div class="place">亚丁村</div></div></div>
+    <div class="day"><i class="dnum p">D11</i><div><div class="date">8/4</div><div class="place">香格里拉镇</div></div></div>
+    <div class="day"><i class="dnum p">D12</i><div><div class="date">8/5</div><div class="place">理塘</div></div></div>
+    <div class="day"><i class="dnum b">D13</i><div><div class="date">8/6</div><div class="place">甘孜县</div></div></div>
+    <div class="day"><i class="dnum b">D14</i><div><div class="date">8/7</div><div class="place">道孚/八美</div></div></div>
+    <div class="day"><i class="dnum b">D15</i><div><div class="date">8/8</div><div class="place">丹巴</div></div></div>
+    <div class="day"><i class="dnum b">D16</i><div><div class="date">8/9</div><div class="place">四姑娘山镇</div></div></div>
+    <div class="day"><i class="dnum b">D17</i><div><div class="date">8/10</div><div class="place">四姑娘山镇</div></div></div>
+    <div class="day"><i class="dnum b">D18</i><div><div class="date">8/11</div><div class="place">成都</div></div></div>
+    <div class="day"><i class="dnum b">D19</i><div><div class="date">8/12</div><div class="place">广元</div></div></div>
+  </div></aside>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const map=L.map('map',{zoomControl:false,attributionControl:true,preferCanvas:true});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+  const P={gy:[32.4354,105.8434],cd:[30.657,104.066],kd:[30.0507,101.963],smj:[29.574,101.682],leng:[29.600,101.520],lt:[29.9967,100.2694],bt:[30.005,99.11],zawa:[29.79,99.30],gemu:[29.73,99.455],reti:[29.72,99.61],zeba:[29.79,99.735],xz:[29.772,99.744],dc:[29.037,100.296],xgll:[28.5568,100.346],yd:[28.471,100.317],xl:[30.939,100.311],gz:[31.6185,99.991],lh:[31.39,100.676],df:[30.979,101.125],bm:[30.752,101.505],db:[30.878,101.89],xj:[31.0,102.362],sgn:[31.002,102.852],wl:[31.03,103.18],yx:[31.061,103.488]};
+  const stages=[
+    {c:'#226b52',p:[P.gy,P.cd,P.kd,P.smj,P.lt]},
+    {c:'#cf6e2b',p:[P.lt,P.bt,P.zawa,P.gemu,P.reti,P.zeba,P.xz,P.lt]},
+    {c:'#7c4fa3',p:[P.lt,P.dc,P.xgll,P.yd,P.xgll,P.dc,P.lt]},
+    {c:'#2d6f9f',p:[P.lt,P.xl,P.gz,P.lh,P.df,P.bm,P.db,P.xj,P.sgn,P.wl,P.yx,P.cd,P.gy]}
+  ];
+  stages.forEach(s=>{L.polyline(s.p,{color:'#fff',weight:10,opacity:.86,lineJoin:'round'}).addTo(map);L.polyline(s.p,{color:s.c,weight:6,opacity:.96,lineJoin:'round'}).addTo(map)});
+  L.polyline([P.smj,P.leng,P.smj],{color:'#b74632',weight:4,opacity:.95,dashArray:'8 7'}).addTo(map);
+  const icon=(txt,cls='core')=>L.divIcon({className:'',html:`<div class="pin ${cls}">${txt}</div>`,iconSize:[30,30],iconAnchor:[15,15]});
+  const marks=[
+    ['广元',P.gy,'始','start','left'],['成都',P.cd,'蓉','core','right'],['康定',P.kd,'康','core','right'],['上木居·子梅',P.smj,'贡','core','right'],['冷嘎措（D4备选）',P.leng,'冷','core','left'],['理塘',P.lt,'理','core','top'],['巴塘',P.bt,'巴','core','left'],['格聂核心',P.zeba,'格','core','right'],['亚丁',P.yd,'亚','core','bottom'],['甘孜',P.gz,'甘','core','left'],['道孚·八美',P.bm,'道','core','right'],['丹巴',P.db,'丹','core','left'],['四姑娘山',P.sgn,'四','core','right']
+  ];
+  marks.forEach(([name,pos,txt,cls,dir])=>L.marker(pos,{icon:icon(txt,cls)}).addTo(map).bindTooltip(name,{permanent:true,direction:dir,className:'place-label',offset:dir==='left'?[-17,0]:dir==='right'?[17,0]:dir==='top'?[0,-16]:[0,16]}));
+  map.fitBounds(L.latLngBounds(Object.values(P)),{paddingTopLeft:[35,60],paddingBottomRight:[35,35]});
+</script>
+</body>
+</html>
